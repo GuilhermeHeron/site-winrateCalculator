@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker de Partidas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tracker de Partidas</h1>
+            <div class="stats">
+                <div class="stat-box">
+                    <h3>Win Rate</h3>
+                    <p id="winrate">0%</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Lucro Total</h3>
+                    <p id="total-profit" class="tooltip">R$ 0.00</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="transaction-section">
+            <h2>Registrar Transação</h2>
+            <div class="input-container">
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <input type="text" id="amount" placeholder="Valor (ex: -58k para gasto, 200k para ganho)" autofocus>
+                        <small class="input-help">Use - para gasto, números positivos para ganho. Suporta k (mil), m (milhão)</small>
+                    </div>
+                    <button id="compute-btn" onclick="computeTransaction()">Computar</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="game-section">
+            <h2>Resultado da Partida</h2>
+            <div class="game-buttons">
+                <button onclick="recordGame(true)" class="win-btn">Ganhei</button>
+                <button onclick="recordGame(false)" class="lose-btn">Perdi</button>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <div class="history-header">
+                <h2>Histórico de Partidas</h2>
+                <button onclick="clearHistory()" class="clear-btn">Limpar Histórico</button>
+            </div>
+            <div id="game-history"></div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html> 
